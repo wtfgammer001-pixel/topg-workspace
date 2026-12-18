@@ -52,7 +52,8 @@
   const apiReady = new Promise((resolve, reject) => {
     const s = document.createElement("script");
     s.src = playOrigin + "/iframe_api.js";
-    s.onload = () => WA.onInit().then(resolve, reject);
+    // หน้านี้เป็นคนล็อกการเดินเอง (เกมให้ปลดได้เฉพาะหน้าที่เป็นคนล็อก) พอหน้านี้ปิด เกมจะปลดให้อัตโนมัติ
+    s.onload = () => WA.onInit().then(() => { WA.controls.disablePlayerControls(); resolve(); }, reject);
     s.onerror = reject;
     document.head.appendChild(s);
   });
