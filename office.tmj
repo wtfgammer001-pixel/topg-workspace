@@ -6029,7 +6029,7 @@
      "y": 14.0269116471316
     },
     {
-     "height": 128,
+     "height": 160,
      "id": 13,
      "name": "jitsiChillZone",
      "properties": [
@@ -6080,7 +6080,7 @@
      "y": 544
     },
     {
-     "height": 224,
+     "height": 352,
      "id": 16,
      "name": "jitsiMeetingRoom",
      "properties": [
@@ -6108,9 +6108,9 @@
      "rotation": 0,
      "type": "area",
      "visible": true,
-     "width": 192,
-     "x": 768,
-     "y": 224
+     "width": 224,
+     "x": 736,
+     "y": 96
     },
     {
      "height": 39.6969696969697,
