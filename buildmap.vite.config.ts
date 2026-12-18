@@ -27,6 +27,7 @@ export default defineConfig({
         sourcemap: true,
         rollupOptions: {
             input: {
+                gate: "./gate.html",
                 ...getMapsScripts(maps),
             },
         },

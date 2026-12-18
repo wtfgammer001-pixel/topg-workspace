@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top G Workspace</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #0c101c; color: #fff; font-family: sans-serif; }
+  a { color: #8fa2ff; }
+</style>
+</head>
+<body>
+  <p>กำลังพาเข้า Top G Workspace... <a id="link" href="#">กดตรงนี้ถ้าไม่ไปเอง</a></p>
+<script>
+  // ลิงก์สั้นของทีม: เปิดหน้านี้แล้วเด้งเข้าแผนที่ office บนเซิร์ฟเวอร์เกม
+  const base = location.host + location.pathname.replace(/index\.html$/, "");
+  const url = "https://play.workadventu.re/_/global/" + base + "office.tmj";
+  document.getElementById("link").href = url;
+  location.replace(url);
+</script>
+</body>
+</html>
