@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top G Workspace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/LINESeedSansTH/LINESeedSansTH.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(12, 16, 28, 0.94);
+    font-family: "LINE Seed Sans TH", sans-serif; color: #fff;
+  }
+  .card {
+    width: min(360px, 90vw); padding: 32px 28px; border-radius: 16px;
+    background: #1b2233; box-shadow: 0 20px 60px rgba(0,0,0,.5); text-align: center;
+  }
+  h1 { font-size: 22px; line-height: 1.4; margin-bottom: 6px; }
+  p { font-size: 14px; line-height: 1.5; color: #a9b3c9; margin-bottom: 20px; }
+  input {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #33405c;
+    background: #0f1422; color: #fff; font: inherit; font-size: 18px;
+    text-align: center; letter-spacing: 2px; outline: none;
+  }
+  input:focus { border-color: #4f6bff; }
+  button {
+    width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px;
+    background: #4f6bff; color: #fff; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  .err { min-height: 20px; margin-top: 10px; font-size: 14px; color: #ff6b6b; }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+  <form class="card" id="f">
+    <h1>Top G Workspace</h1>
+    <p>ใส่โค้ดเชิญเพื่อเข้าออฟฟิศ</p>
+    <input id="code" autocomplete="off" placeholder="โค้ดเชิญ" autofocus>
+    <button id="go" type="submit">เข้าออฟฟิศ</button>
+    <div class="err" id="err"></div>
+  </form>
+<script>
+  // SHA-256 ของโค้ดเชิญ (เก็บแค่ค่าแฮช ไม่เก็บโค้ดจริงไว้ในไฟล์)
+  // เปลี่ยนโค้ด: รัน  node set-code.mjs "โค้ดใหม่"
+  const CODE_HASH = "5d9f060b06601ec73ade3b81bf6e9116060d8f7a417d53d5cf4a581e00eadc42";
+  // โหลด Scripting API จากเซิร์ฟเวอร์เกมที่เปิดหน้านี้อยู่ (ใช้ได้ทั้งเครื่องเราและ play.workadventu.re)
+  const playOrigin = document.referrer ? new URL(document.referrer).origin : "https://play.workadventu.re";
+  const apiReady = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = playOrigin + "/iframe_api.js";
+    s.onload = () => WA.onInit().then(resolve, reject);
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+
+  async function unlock() {
+    await apiReady;
+    await WA.player.state.saveVariable("topgGate", CODE_HASH, { public: false, persist: true, scope: "world" });
+    WA.controls.restorePlayerControls();
+    const sites = await WA.ui.website.getAll();
+    for (const site of sites) if (site.url.includes("gate.html")) site.close();
+  }
+
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  document.getElementById("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const box = document.getElementById("code");
+    const err = document.getElementById("err");
+    const code = box.value.trim().toUpperCase();
+    if (!code) return;
+    if (await sha256(code) === CODE_HASH) {
+      err.textContent = "";
+      document.getElementById("go").disabled = true;
+      document.getElementById("go").textContent = "กำลังเข้า...";
+      unlock().catch((e) => {
+        console.error(e);
+        err.textContent = "เข้าไม่ได้ ลองรีเฟรชหน้าแล้วใส่ใหม่";
+        document.getElementById("go").disabled = false;
+        document.getElementById("go").textContent = "เข้าออฟฟิศ";
+      });
+    } else {
+      err.textContent = "โค้ดไม่ถูกต้อง";
+      const card = document.getElementById("f");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      box.select();
+    }
+  });
+</script>
+</body>
+</html>
