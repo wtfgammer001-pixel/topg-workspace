@@ -10,7 +10,6 @@ let currentPopup: any = undefined;
 // ประตูโค้ดเชิญ: ล็อกการเดินและบังจอจนกว่าจะใส่โค้ดถูก (จำไว้ในเครื่องนั้นครั้งต่อไปไม่ต้องใส่)
 async function inviteGate() {
     if (WA.player.state.topgGate === CODE_HASH) return;
-    WA.controls.disablePlayerControls();
     await WA.ui.website.open({
         url: new URL("gate.html?t=" + Date.now(), WA.room.mapURL).href,
         position: { vertical: "middle", horizontal: "middle" },
